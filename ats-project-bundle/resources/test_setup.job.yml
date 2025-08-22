@@ -1,0 +1,17 @@
+resources:
+  jobs:
+    test_setup:
+      name: test_setup
+      tasks:
+        - task_key: run_setup_and_validate
+          notebook_task:
+            notebook_path: ../src/02-Setup.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: Environment
+          default: ${var.target_catalog}
+        - name: Database
+          default: ${var.target_db}
+      performance_target: STANDARD

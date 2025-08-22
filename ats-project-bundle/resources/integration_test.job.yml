@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    integration_test:
+      name: integration_test
+      tasks:
+        - task_key: integration_test
+          notebook_task:
+            notebook_path: ../src/14-DataPrepIntegrationTest.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: Iteration
+          default: ${var.test_iter}
+        - name: Environment
+          default: ${var.target_catalog}
+        - name: Database
+          default: ${var.target_db}
+

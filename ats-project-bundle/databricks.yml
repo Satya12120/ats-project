@@ -1,0 +1,38 @@
+# Databricks Asset Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
+bundle:
+  name: "ats-project-bundle"
+
+include:
+  - resources/test_setup.job.yml
+  - resources/test_cleanup.job.yml
+  - resources/integration_test.job.yml
+  - resources/gold_test.job.yml
+variables:
+  target_catalog:
+    description: target catalog for deployemnt
+    default: ats_dev
+
+  target_db:
+    description: target db for deployment
+    default: ats_db
+
+  test_iter:
+    description: test iteration number
+    default: 1
+
+targets:
+  # The 'dev' target, for development purposes. This target is the default.
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-9d259961-6a17.cloud.databricks.com
+      root_path: /Workspace/Users/satyabrata.muduli@chubb.com//${bundle.target}/${bundle.name}
+
+  uat:
+    workspace:
+      host: https://dbc-9d259961-6a17.cloud.databricks.com
+      root_path: /Workspace/Users/satyabrata.muduli@chubb.com//${bundle.target}/${bundle.name}
+    variables:
+      target_catalog: ats_uat
+      target_db: ats_db
+

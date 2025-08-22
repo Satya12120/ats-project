@@ -1,0 +1,17 @@
+resources:
+  jobs:
+    test_cleanup:
+      name: test_cleanup
+      tasks:
+        - task_key: run_test_cleanup
+          notebook_task:
+            notebook_path: ../src/13-Cleanup.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: Environment
+          default: ${var.target_catalog}
+        - name: Database
+          default: ${var.target_db}
+      performance_target: STANDARD

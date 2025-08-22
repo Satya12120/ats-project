@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    gold_test:
+      name: gold_test
+      tasks:
+        - task_key: gold_test
+          notebook_task:
+            notebook_path: ../src/15-ProfileMatchTest.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+
+      parameters:
+
+        - name: Environment
+          default: ${var.target_catalog}
+        - name: Database
+          default: ${var.target_db}
